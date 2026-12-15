@@ -9,8 +9,11 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root{
-  /* felt */
-  --felt-hi:#1f7a43; --felt:#14532d; --felt2:#0a3219; --felt-deep:#06170d;
+ /* pink felt */
+--felt-hi:#f5a9c5;
+--felt:#d86b99;
+--felt2:#a33d70;
+--felt-deep:#591c3c;
   /* gold */
   --gold:#f5c542; --gold-hi:#fbe08a; --gold-lo:#c8921a;
   --gold-line:rgba(245,197,66,.42); --gold-faint:rgba(245,197,66,.18);
