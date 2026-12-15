@@ -363,7 +363,11 @@ function renderAll() {
     h('small', {}, ` · ${p.handCount} in hand · stash ${p.stashTaken ? 'taken' : p.stashCount + ' face-down'}`))));
   $('turn-info').textContent = live ? `Round ${v.round} · ${v.players[cur].name}'s turn` + (v.phase === 'draw' ? ' · draw' : v.phase === 'play' ? ' · meld & discard' : '') : `Round ${v.round}`;
   $('status').textContent = v.message;
-  $('draw-pile').replaceChildren(h('span', { class: 'card back', 'aria-hidden': 'true' }), h('span', {}, `${v.drawCount} cards`));
+const canDraw = live && v.phase === 'draw' && v.drawCount > 0;
+$('draw-pile').replaceChildren(
+  h('button', { class: 'card back', type: 'button', 'aria-label': `Draw a card (${v.drawCount} left)`,
+    disabled: !canDraw, onclick: () => run(drawFromPile) }),
+  h('span', {}, `${v.drawCount} cards`));
   $('discard-pile').replaceChildren(v.discardTop ? cardEl(v.discardTop, { static: true }) : h('span', { class: 'card empty' }), h('span', {}, `${v.discardCount} cards`));
   [0, 1].forEach(i => $('melds-' + i).replaceChildren(h('h2', {}, `${v.players[i].name}'s melds`),
     ...(v.players[i].melds.length ? v.players[i].melds.map(m => meldEl(m, v)) : [h('p', { class: 'muted' }, 'No melds yet')])));
@@ -407,7 +411,7 @@ function moveSel(d) {
 function startNewGame() { sel = []; selMeld = null; newGame(); renderAll(); }
 
 $('act-draw').onclick = () => run(drawFromPile);
-$('act-take').onclick = () => run(takeDiscardPile);
+
 $('act-meld').onclick = () => run(createMeld, sel.slice());
 $('act-extend').onclick = () => run(extendMeld, selMeld, sel.slice());
 $('act-discard').onclick = () => run(discard, sel.length === 1 ? sel[0] : null);
